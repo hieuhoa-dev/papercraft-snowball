@@ -87,7 +87,7 @@ tbody + tbody::before { content: ""; display: block; height: 8px; } tr.me td { f
 
 @media (max-width: 640px) {
   #menu { place-items: center; padding-left: 20px; } .scores { grid-template-columns: 48px 70px 48px; } .scores b { font-size: 24px; } #feed { top: 66px; } #menu ~ #switches { gap: 6px; }
-  [data-screen="menu"] #switches { top: auto; bottom: 8px; right: 50%; transform: translateX(50%); } #pause { font-size: 13px; padding: 5px 8px; } #mute { font-size: 13px; padding: 5px 8px; }
+  [data-screen="menu"] #switches { top: auto; bottom: 8px; right: 50%; transform: translateX(50%); } #pause { font-size: 13px; padding: 5px 8px; } #mute, #graphics { font-size: 13px; padding: 5px 8px; white-space: nowrap; } [data-screen="play"] #mute { display: none; }
 }
 @media (max-height: 520px) {
   #menu { grid-template-columns: auto minmax(0, 360px); align-items: center; column-gap: 40px; place-content: center; } #menu h1 span { display: table; } #menu .sheet { grid-row: 1 / 3; grid-column: 2; gap: 8px; padding: 12px 18px; } #menu .how { max-width: 260px; }
