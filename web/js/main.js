@@ -96,7 +96,7 @@ const net = new Net({
 });
 async function online(first) {
   sound.unlock(); say('Đang nối máy chủ…');
-  if (!(await serverUp())) { say('Chưa có máy chủ trực tuyến ở địa chỉ này. Bạn vẫn chơi với máy được.'); return; }
+  if (!(await serverUp())) { say('Địa chỉ này chưa có máy chủ trực tuyến nên không tạo hay vào phòng được. Bạn vẫn chơi với máy được.'); return; }
   say(''); net.open({ ...first, name: myName() });
 }
 $('create').addEventListener('click', () => online({ t: 'create', size: +pick('size'), diff: +pick('level') }));
@@ -113,6 +113,7 @@ function lobby() {
     $('side' + t).replaceChildren(...Array.from({ length: room.size }, (_, i) => { const li = document.createElement('li'), m = list[i]; li.textContent = m ? m.name + (m.id === room.host ? ' (chủ phòng)' : '') : 'Máy'; if (!m) li.className = 'bot'; if (m?.id === room.you) li.className = 'me'; return li; }));
     $('to' + t).disabled = mine?.team === t || list.length >= room.size;
   }
+  $('only-here').hidden = !['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
   const host = room.host === room.you; $('go').hidden = !host; $('go').textContent = room.playing ? 'Đang chơi…' : 'Bắt đầu'; $('go').disabled = room.playing; $('waiting').hidden = host;
 }
 for (const t of [0, 1]) $('to' + t).addEventListener('click', () => net.send({ t: 'team', team: t }));
@@ -125,8 +126,12 @@ $('mute').addEventListener('click', () => { sound.muted = !sound.muted; if (!sou
 $('graphics').addEventListener('click', () => { store.set('graphics', LOW ? 'high' : 'low'); location.reload(); }); label();
 addEventListener('pointerdown', () => sound.unlock(), { once: true });
 
-const invited = /^#phong=([A-Za-z0-9]{4})$/.exec(location.hash)?.[1];
+/** An invite link, on opening the page or pasted into a tab that already shows the menu. */
+function invited() {
+  const code = /^#phong=([A-Za-z0-9]{4})$/.exec(location.hash)?.[1].toUpperCase(); if (!code || document.body.dataset.screen !== 'menu') return;
+  $('code').value = code; say(`Bạn được mời vào phòng ${code}. Nhập tên rồi bấm Vào phòng.`); $('name').focus();
+}
 show('menu'); demo(); light(H, () => H.start()); holdFrameRate(H);
-if (invited) { $('code').value = invited.toUpperCase(); say(`Bạn được mời vào phòng ${invited.toUpperCase()}. Nhập tên rồi bấm Vào phòng.`); $('name').focus(); }
+invited(); addEventListener('hashchange', invited);
 document.body.classList.add('ready');
 window.__snowball = { H, get match() { return match; }, get view() { return last; }, get room() { return room; } };

@@ -52,7 +52,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .seg input:focus-visible + span { outline: 3px solid #1f7a8c; outline-offset: 2px; }
 .online { display: grid; gap: 10px; border-top: 2px dashed #b9b8c4; padding-top: 14px; }
 #join { display: grid; grid-template-columns: 1fr auto; gap: 8px; } #code { text-transform: uppercase; } #code::placeholder { text-transform: none; }
-#menu-note { font-size: 15px; color: #96262f; } #menu-note:empty { display: none; }
+#menu-note { font-size: 15px; color: #96262f; } #only-here { font-size: 15px; color: #96262f; } #menu-note:empty { display: none; }
 .how { max-width: 360px; font-size: 15px; background: #f8f4eae0; padding: 7px 12px; border-radius: 9px; } .thumbs { display: none; }
 @media (pointer: coarse) { .keys { display: none; } .thumbs { display: block; } }
 
