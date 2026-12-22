@@ -4,7 +4,7 @@ const KEYS = { KeyW: [0, -1], ArrowUp: [0, -1], KeyS: [0, 1], ArrowDown: [0, 1],
 export function createInput(canvas, pointAt) {
   const keys = new Set(), mouse = { x: innerWidth / 2, y: innerHeight / 2, down: false, used: false };
   const sticks = { move: stick('stick-move'), aim: stick('stick-aim') };
-  let on = false, aim = Math.PI / 2;
+  let on = false, aim = Math.PI / 2, aimed = -1e9;   // aimed: when the right thumb last pointed somewhere
 
   function stick(id) { return { el: document.getElementById(id), id: null, x0: 0, y0: 0, dx: 0, dy: 0 }; }
   const show = (s) => { s.el.style.transform = `translate(${s.x0}px, ${s.y0}px) translate(-50%, -50%)`; s.el.firstElementChild.style.transform = `translate(${s.dx * 42}px, ${s.dy * 42}px)`; s.el.classList.toggle('on', s.id !== null); };
@@ -45,9 +45,10 @@ export function createInput(canvas, pointAt) {
       for (const k of keys) if (KEYS[k]) { mx += KEYS[k][0]; mz += KEYS[k][1]; }
       if (Math.hypot(mx, mz) < 0.18) mx = mz = 0;
       const a = sticks.aim;
-      if (a.id !== null) { if (Math.hypot(a.dx, a.dy) > 0.3) { aim = Math.atan2(a.dx, a.dy); fire = true; } }
+      if (a.id !== null) { if (Math.hypot(a.dx, a.dy) > 0.3) { aim = Math.atan2(a.dx, a.dy); aimed = performance.now(); fire = true; } }
       else if (mouse.used) { const [x, z] = pointAt(mouse.x, mouse.y); if (Math.hypot(x - me.x, z - me.z) > 0.4) aim = Math.atan2(x - me.x, z - me.z); }
-      else if (mx || mz) aim = Math.atan2(mx, mz);
+      // letting go throws where the thumb pointed, not where the feet are going
+      else if ((mx || mz) && performance.now() - aimed > 350) aim = Math.atan2(mx, mz);
       return { mx, mz, aim, fire };
     },
   };

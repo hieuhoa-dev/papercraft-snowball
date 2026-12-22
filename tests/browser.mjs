@@ -49,7 +49,7 @@ try {
     const cdp = await p.context().newCDPSession(p), touch = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts.map(([x, y, id]) => ({ x, y, id })) });
     await touch('touchStart', [[120, 250, 1]]); await touch('touchMove', [[165, 250, 1]]); await until(p, (v) => v.x > a.x + 1.5, 'moved'); ok(true, 'the left thumb walks');
     await touch('touchStart', [[165, 250, 1], [600, 250, 2]]); await touch('touchMove', [[165, 250, 1], [645, 230, 2]]); await until(p, (v) => v.ch > 0.3, 'wound up'); await shot(p, 'phone-play');
-    await touch('touchEnd', [[165, 250, 1]]); await until(p, (v) => v.am < 5, 'threw'); ok(true, 'the right thumb aims and throws'); await touch('touchEnd', []);
+    await touch('touchEnd', []); await until(p, (v) => v.am < 5, 'threw'); ok(true, 'the right thumb aims and throws');
     const q = await page({ width: 390, height: 780 }, { hasTouch: true, isMobile: true, deviceScaleFactor: 1 }); await open(q); await shot(q, 'portrait-menu'); await q.tap('#play'); await until(q, (v) => v.ph === 1, 'started'); await shot(q, 'portrait-play');
   }
   ok(errors.length === 0, 'no errors in the console' + (errors.length ? ': ' + errors.join(' | ') : ''));
