@@ -1,0 +1,17 @@
+[package]
+name = "snowball-server"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+snowball-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+axum = { version = "0.8", features = ["ws"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "time", "sync", "signal"] }
+tower-http = { version = "0.6", features = ["fs", "compression-gzip", "set-header"] }
+futures-util = "0.3"
+rand = "0.9"
+
+[dev-dependencies]
+tokio-tungstenite = "0.28"
